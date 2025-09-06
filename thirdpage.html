@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third Page</title>
+  <link rel="stylesheet" href="thirdpage.css">
+</head>
+<body>
+  <!-- Heading at top -->
+  <h1 class="page-title">❤️ HAPPY BIRTH DAY MY LOVE ❤️</h1>
+
+  <!-- Slideshow in middle -->
+  <div class="slideshow">
+    <img src="myg1.png" class="active" alt="">
+    <img src="mygirl2.png" alt="">
+    <img src="mygirl3.png" alt="">
+    <img src="mygirl4.png" alt="">
+    <img src="mygirl5.png" alt="">
+    <img src="mygirl6.png" alt="">
+    <img src="mygirl7.png" alt="">
+    <img src="mygirl8.png" alt="">
+    <img src="mygirl9.png" alt="">
+  </div>
+
+  <!-- Controls at very bottom of the page -->
+  <div class="page-controls">
+    <button class="prev">⏮ Prev</button>
+    <button class="next">Next ⏭</button>
+  </div>
+
+  <!-- 🎈 Balloon container for floating balloons -->
+  <div id="balloon-container"></div>
+
+  <!-- Scripts -->
+
+   <!-- 🎉 New bottom-right button -->
+  <button id="clickme-btn" >Click Me Medam 😘💖</button>
+
+  
+  <script src="thirdpage.js"></script>
+
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const music = new Audio("rani.mp3");
+    music.loop = true;
+
+    if (localStorage.getItem("musicTime")) {
+      music.currentTime = localStorage.getItem("musicTime");
+    }
+
+    function startMusic() {
+      music.play().catch(() => {});
+      document.removeEventListener("click", startMusic);
+    }
+    document.addEventListener("click", startMusic);
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("musicTime", music.currentTime);
+    });
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #fde2e4;
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+      transition: opacity 1s ease; /* Smooth fade */
+    }
+
+    /* Gift Box */
+    .gift-box {
+      width: 180px;
+      height: 180px;
+      background: #ff4d6d;
+      margin: 100px auto 20px auto;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 100%;
+      background: #fff;
+    }
+
+    /* Surprise text */
+    #surpriseText {
+      font-size: 42px;
+      font-weight: bold;
+      color: #ff4d6d;
+      text-shadow: 2px 2px 6px rgba(255,255,255,0.9);
+      display: none;
+      animation: riseUp 1.5s ease forwards;
+      margin-top: 20px;
+    }
+    @keyframes riseUp {
+      0% { transform: translateY(60px); opacity: 0; }
+      100% { transform: translateY(-20px); opacity: 1; }
+    }
+
+    /* Buttons */
+    #startBtn {
+      padding: 12px 28px;
+      font-size: 20px;
+      border: none;
+      border-radius: 30px;
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+    #startBtn:hover { background-color: #e63950; }
+
+    #nextBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      display: none;
+    }
+    #nextBtn:hover { background-color: #e63950; }
+
+    /* Countdown */
+    #countdown {
+      font-size: 38px;
+      font-weight: bold;
+      color: #ff4d6d;
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* Confetti (toppings) */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: pink;
+      top: -10px;
+      animation: fall linear forwards;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* Fade out */
+    .fade-out {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gift-box"></div>
+  <div id="surpriseText">🎉 HAPPY BIRTHDAY RANI (ABNA) 🎉</div>
+
+  <button id="startBtn">💖 Start Surprise 💖</button>
+  <div id="countdown"></div>
+
+  <button id="nextBtn">🎀 Next Surprise 🎀</button>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const countdown = document.getElementById("countdown");
+    const surpriseText = document.getElementById("surpriseText");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Function to create confetti
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        document.body.appendChild(conf);
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.background = ["#ff4d6d", "#fff", "#ffc0cb"][Math.floor(Math.random() * 3)];
+        conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        conf.style.opacity = Math.random();
+        conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+        setTimeout(() => conf.remove(), 5000);
+      }
+    }
+
+    startBtn.addEventListener("click", () => {
+      let timeLeft = 3;
+      countdown.style.display = "block";
+      countdown.textContent = timeLeft;
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        countdown.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          countdown.style.display = "none";
+          surpriseText.style.display = "block";
+          nextBtn.style.display = "block";
+          launchConfetti(); // toppings when words appear
+        }
+      }, 1000);
+    });
+
+    // Redirect with fade-out effect
+    nextBtn.addEventListener("click", () => {
+      document.body.classList.add("fade-out");
+      setTimeout(() => {
+        window.location.href = "wish.html";
+      }, 1000); // delay matches transition duration
+    });
+
+    
+  </script>
+  <!-- <iframe src="music.html" style="display:none;" allow="autoplay"></iframe> -->
+<audio id="bgMusic" src="rani.mp3" loop></audio>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("bgMusic");
+
+    // Resume if returning to this page
+    if (localStorage.getItem("musicTime")) {
+      music.currentTime = localStorage.getItem("musicTime");
+    }
+
+    // Start on first user click (browser requirement)
+    function startMusic() {
+      music.play().catch(() => {});
+      document.removeEventListener("click", startMusic);
+    }
+    document.addEventListener("click", startMusic);
+
+    // Save position before leaving
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("musicTime", music.currentTime);
+    });
+  });
+  </script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image with Frame + Button</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f8dedd; /* soft pink */
+      font-family: Georgia, serif;
+
+      /* Entry animation */
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Frame */
+    .frame {
+      display: inline-block;
+      border: 12px solid #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: #fff;
+      margin-bottom: 30px;
+    }
+
+    .frame img {
+      display: block;
+      width: 360px;
+      height: 385px;
+      border-radius: 10px;
+    }
+
+    /* Stylish Play / Pause button */
+    button {
+      width: 90px;
+      height: 90px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff8aa7, #ff5d8f);
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <!-- Framed picture -->
+  <div class="frame">
+    <img src="mahworld.jpg" alt="Framed Picture">
+  </div>
+
+  <!-- Pause / Play button (decorative for now) -->
+  <button id="toggleBtn">⏸</button>
+
+  <script>
+    // Entry animation
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+
+    // Example toggle (right now just switches icon)
+    const btn = document.getElementById("toggleBtn");
+    let paused = false;
+
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      btn.textContent = paused ? "▶" : "⏸";
+    });
+  </script>
+</body>
+</html>
